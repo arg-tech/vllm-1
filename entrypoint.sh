@@ -2,12 +2,15 @@
 
 set -e
 API_KEY=$(cat "/run/secrets/vllm_api_key")
-export VLLM_API_KEY=$API_KEY
+export VLLM_API_KEY="$API_KEY"
+export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 
-python3 -m vllm.entrypoints.openai.api_server \
+exec python3 -m vllm.entrypoints.openai.api_server \
   --model Qwen/Qwen3-4B \
-  --dtype=half \
-  --gpu-memory-utilization 0.85 \
-  --max-model-len 4096 \
+  --dtype half \
+  --gpu-memory-utilization 1.0 \
+  --max-model-len 8192 \
+  --max-num-seqs 16 \
+  --max-num-batched-tokens 2048 \
   --enforce-eager \
-  --skip-mm-profiling
+  --block-size 16
