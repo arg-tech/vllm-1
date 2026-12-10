@@ -8,7 +8,7 @@ export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 exec python3 -m vllm.entrypoints.openai.api_server \
   --model Qwen/Qwen3-4B \
   --dtype half \
-  --gpu-memory-utilization 1.0 \
+  --kv-cache-memory 2300000000 \
   --max-model-len 8192 \
   --max-num-seqs 16 \
   --max-num-batched-tokens 2048 \
